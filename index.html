@@ -1,0 +1,21 @@
+<!DOCKTYPE html>
+<html>
+    <head>
+        <body>
+            <h1> Rock Paper Scissors </h1>
+            <button onclick="play('rock')">Rock</button>
+            <button onclick="play('paper')">Paper</button>
+            <button onclick="play('scissors')">Scissors</button>
+            <h2 id="result"></h2>
+<script>
+    async function play(choice) {
+        const res = await fetch(`http://127.0.0.1:8000/play?player=${choice}`);
+        const data = await res.json();
+
+        document.getElementById("result").innerText =
+            `You: ${data.player} | Computer: ${data.computer} | Result: ${data.result}`;
+    }
+</script>
+        </body>
+    </head>
+</html>
